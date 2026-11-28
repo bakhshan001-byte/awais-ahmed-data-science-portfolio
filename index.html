@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awais Ahmed | Data Science Student</title>
+<meta name="description" content="Portfolio of Awais Ahmed, a Software Engineering student at the University of Sindh exploring Data Science, data analysis, and visualization.">
+<meta name="theme-color" content="#1e293b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e293b'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>AA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--surface:#ffffff;--ink:#1e293b;--muted:#526071;--line:#e2e8f0;--accent:#0d9488;--accent-ink:#0f766e;--warm:#f59e0b;--soft:#ecfdf5;
+--head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Public Sans','Segoe UI',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#111827;--surface:#1f2937;--ink:#f3f4f6;--muted:#9ca3af;--line:#374151;--accent:#2dd4bf;--accent-ink:#5eead4;--soft:#132e2c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.18;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3.2vw,2.15rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:min(1060px,92%);margin-inline:auto}
+section{padding:4rem 0;border-top:1px solid var(--line)}
+
+/* Simple Top Nav */
+header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:1rem}
+.logo{font:800 1.15rem var(--head);text-decoration:none;color:var(--ink)}
+.menu{display:flex;gap:1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.menu a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a.on{color:var(--ink);border-color:var(--accent)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:.45rem .8rem;font:600 .95rem var(--body);cursor:pointer}
+@media (max-width:860px){.burger{display:block}.menu{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 4%;border-bottom:1px solid var(--line)}.menu.open{display:flex}}
+
+/* Hero */
+.hero{padding:3.8rem 0 4rem;border-top:0}
+.hero .wrap{display:grid;grid-template-columns:1.35fr .95fr;gap:2.5rem;align-items:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero .lead{font-size:1.12rem;color:var(--muted)}
+.role{font:600 1.1rem var(--head);color:var(--accent-ink);margin-bottom:.75rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--accent);background:var(--accent);color:#fff;transition:transform .2s,opacity .2s}
+.btn:hover{opacity:.92;transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--accent-ink)}
+.btn.alt:hover{background:var(--soft)}
+
+/* Photo & Normal Card on Right */
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 1.7rem var(--head);margin-bottom:1.1rem}
+.photo{object-fit:cover;object-position:center top;width:96px;height:96px;border:3px solid var(--line)}
+.ring{display:inline-block;padding:3px;border-radius:50%;margin-bottom:1.1rem;background:linear-gradient(135deg,var(--accent),var(--warm))}
+.ring .avatar{margin:0;border:3px solid var(--bg)}
+
+.side-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.15rem}
+.side-pic-wrap{width:100%;height:230px;border-radius:10px;overflow:hidden;background:var(--soft);margin-bottom:.9rem}
+.side-pic{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.side-fallback{width:100%;height:100%;display:grid;place-items:center;font:800 2.4rem var(--head);color:var(--accent)}
+.side-box h2{font-size:1.05rem;margin:0 0 .35rem}
+.side-box p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* Cards, Grids, Timeline */
+.grid{display:grid;gap:1.15rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.3rem;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card p{font-size:.95rem;color:var(--muted)}
+.card dl{margin:0;font-size:.93rem}
+.card dt{font-weight:600;margin-top:.65rem}
+.card dd{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.75rem 0 0}
+.tags li{background:var(--soft);color:var(--ink);border-radius:999px;padding:.22rem .72rem;font-size:.84rem;font-weight:500}
+.skills{display:grid;gap:1.15rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.timeline{border-left:3px solid var(--accent);padding-left:1.4rem;display:grid;gap:1.5rem}
+.timeline h3{margin-bottom:.15rem}
+.when{color:var(--muted);font-size:.9rem;margin-bottom:.5rem}
+ul.plain{padding-left:1.2rem;margin:.4rem 0}
+ul.plain li{margin-bottom:.4rem;color:var(--muted)}
+.case{display:grid;gap:1.15rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.links{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.75rem}
+.links a{display:inline-block;padding:.55rem 1.05rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;font-weight:600}
+.links a:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:1.8rem 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer ul{list-style:none;display:flex;gap:1rem;margin:0;padding:0;flex-wrap:wrap}
+
+/* Soft Scroll Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+#top{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:60}
+#top.show{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="Awais Ahmed, home">Awais Ahmed</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav aria-label="Main">
+   <ul class="menu" id="menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#case-study">Case study</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+ <div class="wrap">
+  <div>
+   <img class="avatar photo" data-photo-src="profile.jpeg,profile.jpg,profile.png,profile" alt="Portrait of Awais Ahmed">
+   <p class="role">Data Science Student</p>
+   <h1>I explore data to find patterns and useful insights.</h1>
+   <p class="lead">I’m Awais Ahmed, a Software Engineering student at the University of Sindh interested in Data Science, data cleaning, visual charts, and working with real datasets.</p>
+   <div class="btns">
+    <a class="btn" href="Awais_Ahmed_CV.pdf" download>Download CV</a>
+    <a class="btn alt" href="#projects">View projects</a>
+    <a class="btn alt" href="#contact">Contact me</a>
+   </div>
+  </div>
+
+  <div class="side-box">
+   <div class="side-pic-wrap">
+    <img class="side-pic" data-photo-src="profile.jpeg,profile.jpg,profile.png,profile" alt="Awais Ahmed photo">
+   </div>
+   <h2>Data Science &amp; Analytics</h2>
+   <p>Learning how raw data moves from messy tables and spreadsheets into clear summaries and charts.</p>
+  </div>
+ </div>
+</section>
+
+<section id="about"><div class="wrap"><h2>About me</h2>
+<p>I’m a Software Engineering student at the University of Sindh. I like looking at raw numbers, organizing messy data, and making simple charts that explain what is happening.</p>
+<p>Right now I’m building my foundation in Data Science step by step—working with datasets, statistics basics, and clean reporting.</p>
+<div class="grid">
+<div class="card"><h3>Strengths</h3><p>Patience with data, attention to detail, and steady learning.</p></div>
+<div class="card"><h3>Interests</h3><p>Data Science, exploratory data analysis, charts, and data-driven insights.</p></div>
+<div class="card"><h3>Career objective</h3><p>To grow into a data analyst or entry-level Data Science role where I can help turn raw data into clear decisions.</p></div>
+</div></div></section>
+
+<section id="education"><div class="wrap"><h2>Education</h2><div class="card"><h3>Bachelor of Science in Software Engineering</h3>
+<div class="when">University of Sindh, Jamshoro, Pakistan</div>
+<p>Relevant coursework: Programming, Object-Oriented Programming, Data Structures, Databases, and Parallel and Distributed Computing.</p></div></div></section>
+
+<section id="skills"><div class="wrap"><h2>Data Science skills</h2><div class="skills">
+<div class="card"><h3>Data &amp; analysis</h3><ul class="tags"><li>Pandas</li><li>NumPy</li><li>Data Cleaning</li></ul></div>
+<div class="card"><h3>Visualization</h3><ul class="tags"><li>Matplotlib</li><li>Charts &amp; Trends</li><li>Summary Tables</li></ul></div>
+<div class="card"><h3>Databases &amp; queries</h3><ul class="tags"><li>SQL</li><li>SQLite</li><li>CSV &amp; Spreadsheets</li></ul></div>
+<div class="card"><h3>Core concepts</h3><ul class="tags"><li>Descriptive Stats</li><li>EDA Basics</li><li>Batch Processing</li></ul></div>
+<div class="card"><h3>Programming</h3><ul class="tags"><li>Python for Data</li><li>HTML &amp; CSS</li></ul></div>
+<div class="card"><h3>Tools</h3><ul class="tags"><li>Git &amp; GitHub</li><li>VS Code</li><li>Jupyter / Notebooks</li></ul></div>
+</div></div></section>
+
+<!-- TODO: build each project, then change Status to Completed and add the GitHub link and a screenshot. -->
+<section id="projects"><div class="wrap"><h2>Data Science projects</h2><div class="grid">
+<article class="card"><h3>Expense &amp; Budget Tracker</h3><dl><dt>Problem</dt><dd>Daily spending notes are scattered and hard to review at the end of the month.</dd><dt>Solution</dt><dd>A data-backed tracker that records expenses in SQLite and summarizes monthly categories.</dd><dt>Status</dt><dd>Planned. Repository link will be added when published.</dd></dl></article>
+<article class="card"><h3>Parallel Dataset Processor</h3><dl><dt>Problem</dt><dd>Reading and cleaning many data files one by one takes extra time.</dd><dt>Solution</dt><dd>A workflow comparing sequential vs. parallel file loading and plotting processing times.</dd><dt>Status</dt><dd>Planned. Repository link will be added when published.</dd></dl></article>
+<article class="card"><h3>Student Marks Data Analyzer</h3><dl><dt>Problem</dt><dd>Raw score sheets make it hard to spot averages, trends, and top performers quickly.</dd><dt>Solution</dt><dd>An analysis script using Pandas and Matplotlib to compute averages, ranks, and score charts.</dd><dt>Status</dt><dd>Planned. Repository link will be added when published.</dd></dl></article>
+</div></div></section>
+
+<section id="case-study"><div class="wrap"><h2>Case study: Parallel Dataset Processor</h2>
+<p>This Data Science mini-study is planned and will be updated with real numbers and charts after testing.</p>
+<div class="case">
+<div class="card"><h3>My role</h3><p>Sole student builder: dataset prep, scripting, timing tests, and charts.</p></div>
+<div class="card"><h3>Process</h3><ul class="plain"><li>Load sample CSV/text files sequentially as a baseline.</li><li>Test multi-worker loading across threads and processes.</li><li>Compare total runtimes side by side.</li></ul></div>
+<div class="card"><h3>Tools &amp; choices</h3><ul class="plain"><li>Pandas &amp; standard library for reading and summarizing data.</li><li>Matplotlib to plot clear runtime comparisons.</li></ul></div>
+<div class="card"><h3>Challenges</h3><p>To be added after testing: observing overhead vs. speedup on smaller and larger files.</p></div>
+<div class="card"><h3>Outcome</h3><p>To be added once benchmark results are collected.</p></div>
+</div></div></section>
+
+<section id="experience"><div class="wrap"><h2>Academic experience</h2><div class="timeline">
+<article><h3>Software Engineering student, University of Sindh</h3><div class="when">Coursework and lab work</div>
+<ul class="plain"><li>Practised programming, data structures, and database queries in lab tasks.</li><li>Exploring data handling and parallel execution concepts in coursework.</li><li>Building and publishing this portfolio on GitHub and Vercel.</li></ul></article>
+</div></div></section>
+
+<section id="certifications"><div class="wrap"><h2>Courses and learning</h2>
+<p>I haven’t earned formal certificates yet. Here are the Data Science topics I’m working on:</p>
+<div class="grid">
+<div class="card"><h3>Data analysis with Pandas</h3><p>In progress</p></div>
+<div class="card"><h3>Data visualization &amp; charts</h3><p>In progress</p></div>
+<div class="card"><h3>SQL &amp; Git for data projects</h3><p>In progress</p></div>
+</div></div></section>
+
+<section id="achievements"><div class="wrap"><h2>Achievements</h2>
+<ul class="plain"><li>Created and published my Data Science portfolio on GitHub and Vercel.</li><li>Practising regular data analysis and problem-solving exercises.</li></ul></div></section> 
+<section id="achievements"><div class="wrap"><h2>Achievements</h2>
+<ul class="plain"><li>Created and published my Data Science portfolio on GitHub and Vercel.</li><li>Practising regular data analysis and problem-solving exercises.</li></ul></div></section>
+
+<section id="resume">
+ <div class="wrap">
+  <h2>Resume</h2>
+  <p>My current CV in PDF format.</p>
+  <div class="btns" style="margin-top:0">
+   <a class="btn" href="Awais_Ahmed_CV.pdf" target="_blank" rel="noopener">View CV</a>
+   <a class="btn alt" href="Awais_Ahmed_CV.pdf" download>Download CV</a>
+  </div>
+ </div>
+</section>
+
+<section id="profiles">
+ <div class="wrap">
+  <h2>GitHub and professional profiles</h2>
+  <ul class="links">
+   <li><a href="https://github.com/YOUR-GITHUB-USERNAME" rel="noopener">GitHub</a></li>
+   <li><a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME" rel="noopener">LinkedIn</a></li>
+  </ul>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <h2>Get in touch</h2>
+  <p>I’m open to Data Science or data analysis internships and beginner projects. Feel free to reach out.</p>
+  <div class="btns" style="margin-top:0">
+   <a class="btn" href="mailto:YOUR-EMAIL@example.com">Email me</a>
+  </div>
+  <p style="margin-top:1rem;color:var(--muted)">Sindh, Pakistan</p>
+ </div>
+</section>
+</main>
+
+<!-- TODO: replace YOUR-GITHUB-USERNAME, YOUR-LINKEDIN-USERNAME and YOUR-EMAIL@example.com with real details. -->
+<footer>
+ <div class="wrap">
+  <p style="margin:0">&copy; <span id="yr">2026</span> Awais Ahmed. Built with HTML, CSS and JavaScript.</p>
+  <nav aria-label="Footer"><ul>
+   <li><a href="https://github.com/YOUR-GITHUB-USERNAME" rel="noopener">GitHub</a></li>
+   <li><a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME" rel="noopener">LinkedIn</a></li>
+   <li><a href="mailto:YOUR-EMAIL@example.com">Email</a></li>
+   <li><a href="#home">Back to top</a></li>
+  </ul></nav>
+ </div>
+</footer>
+
+<button id="top" aria-label="Back to top">&uarr;</button>
+
+<script>
+(function(){
+ var b=document.querySelector('.burger'),m=document.getElementById('menu');
+ b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+ document.getElementById('yr').textContent=new Date().getFullYear();
+
+ // Load photo across common extensions with clean fallback
+ document.querySelectorAll('img[data-photo-src]').forEach(function(img){
+  var list=(img.getAttribute('data-photo-src')||'').split(',').map(function(s){return s.trim()}).filter(Boolean);
+  var i=0;
+  function next(){
+   if(i>=list.length){
+    var fb=document.createElement('div');
+    fb.className=img.classList.contains('side-pic')?'side-fallback':'avatar';
+    fb.textContent='AA';
+    img.replaceWith(fb);
+    return;
+   }
+   img.src=list[i++];
+  }
+  img.addEventListener('error',next);
+  next();
+ });
+
+ // Ring around hero small avatar
+ var av=document.querySelector('.hero .avatar');
+ if(av&&!av.parentElement.classList.contains('ring')){
+  var r=document.createElement('div');
+  r.className='ring';
+  av.parentNode.insertBefore(r,av);
+  r.appendChild(av);
+ }
+
+ // Active nav link on scroll + back to top button
+ var topBtn=document.getElementById('top');
+ var links=[].slice.call(m.querySelectorAll('a'));
+ function onScroll(){
+  topBtn.classList.toggle('show',document.documentElement.scrollTop>500);
+ }
+ addEventListener('scroll',onScroll,{passive:true});
+ onScroll();
+ topBtn.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+   es.forEach(function(e){
+    if(e.isIntersecting){
+     links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)});
+    }
+   });
+  },{rootMargin:'-35% 0px -55% 0px'});
+  links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s)});
+
+  var rev=new IntersectionObserver(function(es){
+   es.forEach(function(x){
+    if(!x.isIntersecting)return;
+    x.target.classList.add('in');
+    rev.unobserve(x.target);
+   });
+  },{threshold:.1});
+  document.querySelectorAll('section .card, section .timeline > article, .side-box').forEach(function(el){
+   el.classList.add('reveal');
+   rev.observe(el);
+  });
+ }
+})();
+</script>
+</body>
+</html> 
